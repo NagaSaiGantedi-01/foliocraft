@@ -1,0 +1,286 @@
+/* Template 3: Creative Bold — Vibrant hero banner & card grid */
+
+.pf-template-creative {
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  line-height: 1.5;
+  font-size: 13px;
+}
+
+.pf-template-creative .pf-header {
+  background: linear-gradient(135deg, var(--pf-accent) 0%, var(--pf-accent-dark) 100%);
+  color: #ffffff;
+  padding: 34px 36px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.pf-template-creative.pf-no-image .pf-header {
+  display: block;
+}
+
+.pf-template-creative .pf-avatar-wrap {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.pf-template-creative .pf-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pf-template-creative .pf-name {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  margin: 0 0 4px;
+  color: #ffffff;
+}
+
+.pf-template-creative .pf-headline {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 12px;
+}
+
+.pf-template-creative .pf-contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+}
+
+.pf-template-creative .pf-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.pf-template-creative .pf-contact-item a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.pf-template-creative .pf-main {
+  padding: 26px 32px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pf-template-creative .pf-section {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  break-inside: avoid;
+}
+
+.pf-template-creative .pf-section-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--pf-accent);
+  margin: 0 0 12px;
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--pf-accent-soft);
+  border-radius: 999px;
+}
+
+.pf-template-creative .pf-summary {
+  margin: 0;
+  color: #334155;
+}
+
+.pf-template-creative .pf-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.pf-template-creative .pf-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid var(--pf-accent);
+  border-radius: 10px;
+  padding: 12px 14px;
+  break-inside: avoid;
+}
+
+.pf-template-creative .pf-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-template-creative .pf-item-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.pf-template-creative .pf-link-chip {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pf-accent);
+  text-decoration: none;
+}
+
+.pf-template-creative .pf-tech {
+  font-size: 11.5px;
+  color: var(--pf-accent-dark);
+  font-weight: 600;
+  margin: 3px 0 0;
+}
+
+.pf-template-creative .pf-item-body {
+  font-size: 12.2px;
+  color: #475569;
+  margin: 5px 0 0;
+}
+
+.pf-template-creative .pf-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.pf-template-creative .pf-three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.pf-template-creative .pf-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pf-template-creative .pf-item-head,
+.pf-template-creative .pf-cert-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pf-template-creative .pf-item-sub {
+  font-size: 12px;
+  color: #64748b;
+  margin: 2px 0 0;
+}
+
+.pf-template-creative .pf-item-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.pf-template-creative .pf-date {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pf-template-creative .pf-badge-subtle {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--pf-accent);
+}
+
+.pf-template-creative .pf-skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.pf-template-creative .pf-skill-cat {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 5px;
+}
+
+.pf-template-creative .pf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pf-template-creative .pf-chip {
+  font-size: 11.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--pf-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.pf-template-creative .pf-chip-soft {
+  background: var(--pf-accent-soft);
+  color: var(--pf-accent-dark);
+}
+
+.pf-template-creative .pf-lang-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pf-template-creative .pf-lang-item {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.pf-template-creative .pf-lang-name {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pf-template-creative .pf-lang-level {
+  font-size: 11px;
+  color: #64748b;
+}
+
+@media (max-width: 680px) {
+  .pf-template-creative .pf-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 20px;
+    gap: 14px;
+  }
+  .pf-template-creative .pf-main {
+    padding: 18px 14px 26px;
+  }
+  .pf-template-creative .pf-projects-grid,
+  .pf-template-creative .pf-two-col,
+  .pf-template-creative .pf-three-col {
+    grid-template-columns: 1fr;
+  }
+}

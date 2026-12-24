@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none';" />
+  <title>My Portfolios — FolioCraft Student Portfolio Generator</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="container page-section">
+    <div id="dash-reminder-root"></div>
+
+    <div class="page-header-row">
+      <div>
+        <h1 style="font-size:1.75rem">My Portfolios</h1>
+        <p class="text-sm text-muted" style="margin:4px 0 0">Manage multiple student portfolios stored locally in IndexedDB and back them up to your computer folder.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button type="button" class="btn btn-secondary" id="dash-sample-btn">+ Add Sample</button>
+        <button type="button" class="btn btn-primary" id="dash-new-btn">+ Create New Portfolio</button>
+      </div>
+    </div>
+
+    <div class="dash-toolbar">
+      <input type="search" id="dash-search" class="input" style="max-width:300px" placeholder="Search by name, title, or skill…" aria-label="Search portfolios" />
+      <select id="dash-template-filter" class="select" style="max-width:190px" aria-label="Filter by template">
+        <option value="">All Templates</option>
+      </select>
+      <select id="dash-sort" class="select" style="max-width:170px" aria-label="Sort portfolios">
+        <option value="updatedAt">Recently Updated</option>
+        <option value="name">Name (A–Z)</option>
+        <option value="templateId">Template</option>
+      </select>
+    </div>
+
+    <div id="dash-grid-root" class="dash-grid"></div>
+
+    <div id="backup-panel-root"></div>
+
+    <section class="danger-zone" aria-label="Privacy and data deletion">
+      <div>
+        <h2 style="font-size:1.05rem;color:var(--danger);margin-bottom:4px">Privacy &amp; Delete All My Data</h2>
+        <p class="text-sm text-secondary" style="margin:0">
+          Permanently remove all portfolios, uploaded photos, backup logs, and preferences from this browser. Files saved inside your computer folder remain untouched.
+        </p>
+      </div>
+      <button type="button" class="btn btn-danger" id="dash-delete-all-btn">Delete All My Data</button>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <!-- Local offline vendor libraries (zero CDN / zero external network calls) -->
+  <script src="js/vendor/jszip.min.js"></script>
+  <script src="js/vendor/html2pdf.bundle.min.js"></script>
+  <script type="module" src="js/pages/dashboard.js"></script>
+</body>
+</html>

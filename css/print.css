@@ -1,0 +1,64 @@
+/* Dedicated Print & Save-as-PDF Stylesheet */
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide all app navigation, toolbars, drawers, reminders, modals, and toasts */
+  .site-header,
+  .site-footer,
+  .preview-toolbar,
+  .quick-edit-drawer,
+  .reminder-banner,
+  .toast-container,
+  .modal-backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  .preview-page-wrap,
+  .preview-canvas-area,
+  .preview-sheet-frame {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .pf-doc {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    min-height: auto !important;
+  }
+
+  .pf-section,
+  .pf-item,
+  .pf-card,
+  .pf-cert-item {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}

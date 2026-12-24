@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none';" />
+  <title>Portfolio Builder — FolioCraft Student Portfolio Generator</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link id="pf-template-stylesheet" rel="stylesheet" href="css/templates/modern.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="builder-topbar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <input type="text" id="portfolio-title-input" class="input" style="width:240px;font-weight:600" placeholder="Portfolio title…" aria-label="Portfolio title" />
+      <span id="builder-save-pill" class="save-pill"><span class="save-dot"></span><span>Ready</span></span>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn btn-sm btn-secondary mobile-pane-toggle" id="toggle-pane-btn">Live Preview</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="builder-sample-btn">Load Sample</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="builder-clear-btn">Clear</button>
+      <button type="button" class="btn btn-sm btn-primary" id="builder-generate-btn">Generate &amp; Preview &rarr;</button>
+    </div>
+  </div>
+
+  <div class="builder-shell" id="builder-shell">
+    <!-- Left Form Pane -->
+    <section class="builder-form-pane" aria-label="Student details form">
+      <div id="builder-validation-box" style="margin-bottom:14px"></div>
+
+      <div class="builder-tabs" role="tablist" aria-label="Form sections">
+        <button type="button" class="builder-tab active" data-tab="personal">Personal</button>
+        <button type="button" class="builder-tab" data-tab="image">Photo / Avatar</button>
+        <button type="button" class="builder-tab" data-tab="education">Education</button>
+        <button type="button" class="builder-tab" data-tab="skills">Skills</button>
+        <button type="button" class="builder-tab" data-tab="projects">Projects</button>
+        <button type="button" class="builder-tab" data-tab="experience">Experience</button>
+        <button type="button" class="builder-tab" data-tab="certs">Certifications</button>
+        <button type="button" class="builder-tab" data-tab="extras">Languages &amp; Interests</button>
+        <button type="button" class="builder-tab" data-tab="design">Template &amp; Style</button>
+      </div>
+
+      <!-- 1. Personal -->
+      <div class="card card-pad builder-section-card active" data-panel="personal">
+        <div>
+          <h2 style="font-size:1.1rem">Personal Information</h2>
+          <p class="text-xs text-muted" style="margin:2px 0 0">Core identity, short bio, and contact links displayed in your header.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-fullName">Full Name <span class="req">*</span></label>
+            <input id="f-fullName" class="input" type="text" placeholder="e.g., Aarav Sharma" />
+          </div>
+          <div class="field">
+            <label for="f-headline">Headline / Role</label>
+            <input id="f-headline" class="input" type="text" placeholder="e.g., B.Tech CS Student &amp; Web Developer" />
+          </div>
+          <div class="field">
+            <label for="f-email">Email Address <span class="req">*</span></label>
+            <input id="f-email" class="input" type="email" placeholder="student@university.edu" />
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone Number</label>
+            <input id="f-phone" class="input" type="tel" placeholder="+91 98765 43210" />
+          </div>
+          <div class="field span-2">
+            <label for="f-location">Location</label>
+            <input id="f-location" class="input" type="text" placeholder="City, Country" />
+          </div>
+          <div class="field span-2">
+            <label for="f-summary">About / Summary</label>
+            <textarea id="f-summary" class="textarea" placeholder="Write a concise 2–4 sentence introduction about your strengths, academic focus, and goals…"></textarea>
+          </div>
+          <div class="field">
+            <label for="f-website">Portfolio / Website URL</label>
+            <input id="f-website" class="input" type="url" placeholder="https://yourwebsite.dev" />
+          </div>
+          <div class="field">
+            <label for="f-github">GitHub URL</label>
+            <input id="f-github" class="input" type="url" placeholder="https://github.com/username" />
+          </div>
+          <div class="field span-2">
+            <label for="f-linkedin">LinkedIn URL</label>
+            <input id="f-linkedin" class="input" type="url" placeholder="https://linkedin.com/in/username" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Photo / Avatar / No Image -->
+      <div class="card card-pad builder-section-card" data-panel="image">
+        <div>
+          <h2 style="font-size:1.1rem">Profile Image Choice</h2>
+          <p class="text-xs text-muted" style="margin:2px 0 0">Choose a built-in SVG avatar, upload a photo (stored locally in IndexedDB), or go text-only.</p>
+        </div>
+
+        <div class="segmented" id="image-mode-selector">
+          <button type="button" data-mode="avatar">Select Avatar</button>
+          <button type="button" data-mode="photo">Upload Photo</button>
+          <button type="button" data-mode="none">No Image</button>
+        </div>
+
+        <div id="avatar-panel">
+          <p class="text-sm text-secondary" style="margin:0 0 8px">Pick one of 8 crisp built-in avatars:</p>
+          <div class="avatar-grid" id="avatar-grid"></div>
+        </div>
+
+        <div id="photo-panel" hidden>
+          <label class="photo-dropzone" for="photo-file-input" style="display:block">
+            <div style="font-size:1.6rem;margin-bottom:4px">&#128247;</div>
+            <div style="font-weight:600">Click to select a photo (JPG, PNG, WebP)</div>
+            <div class="text-xs text-muted" style="margin-top:4px">Automatically resized &amp; saved locally in IndexedDB — never uploaded online.</div>
+            <input id="photo-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+          </label>
+          <div id="photo-current-wrap" class="photo-preview-row" hidden>
+            <img id="photo-preview-img" class="photo-preview-img" alt="Uploaded student photo preview" />
+            <div>
+              <div class="text-sm" style="font-weight:600" id="photo-file-label">Photo saved locally</div>
+              <div style="display:flex;gap:8px;margin-top:6px">
+                <button type="button" class="btn btn-sm btn-danger-outline" id="photo-remove-btn">Remove Photo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="no-image-panel" hidden>
+          <div class="restore-summary-box" style="margin:0">
+            <strong>No Image Selected</strong>
+            <div class="text-xs text-muted" style="margin-top:4px">Your portfolio header will use a clean, text-focused layout without a photo or avatar. Great for strict ATS resumes.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Education -->
+      <div class="card card-pad builder-section-card" data-panel="education">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div>
+            <h2 style="font-size:1.1rem">Education</h2>
+            <p class="text-xs text-muted" style="margin:2px 0 0">Add degrees, schools, years, GPA/percentage, and coursework highlights.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="add-education-btn">+ Add Education</button>
+        </div>
+        <div id="education-list" style="display:flex;flex-direction:column;gap:12px"></div>
+      </div>
+
+      <!-- 4. Skills -->
+      <div class="card card-pad builder-section-card" data-panel="skills">
+        <div>
+          <h2 style="font-size:1.1rem">Skills</h2>
+          <p class="text-xs text-muted" style="margin:2px 0 0">Add technical skills, tools, or soft skills. Press Enter to add quickly.</p>
+        </div>
+        <div class="tag-input-row" style="flex-wrap:wrap">
+          <input id="skill-name-input" class="input" style="flex:1;min-width:180px" type="text" placeholder="e.g., JavaScript, Python, Public Speaking" />
+          <select id="skill-cat-select" class="select" style="width:150px">
+            <option value="Technical">Technical</option>
+            <option value="Tools">Tools</option>
+            <option value="Soft Skills">Soft Skills</option>
+            <option value="Other">Other</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="add-skill-btn">Add</button>
+        </div>
+        <div id="skills-tag-list" class="tag-list"></div>
+      </div>
+
+      <!-- 5. Projects -->
+      <div class="card card-pad builder-section-card" data-panel="projects">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div>
+            <h2 style="font-size:1.1rem">Projects</h2>
+            <p class="text-xs text-muted" style="margin:2px 0 0">Showcase academic, hackathon, or personal projects with links.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="add-project-btn">+ Add Project</button>
+        </div>
+        <div id="projects-list" style="display:flex;flex-direction:column;gap:12px"></div>
+      </div>
+
+      <!-- 6. Experience -->
+      <div class="card card-pad builder-section-card" data-panel="experience">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div>
+            <h2 style="font-size:1.1rem">Experience &amp; Internships</h2>
+            <p class="text-xs text-muted" style="margin:2px 0 0">Include internships, research roles, campus clubs, or volunteering.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="add-experience-btn">+ Add Experience</button>
+        </div>
+        <div id="experience-list" style="display:flex;flex-direction:column;gap:12px"></div>
+      </div>
+
+      <!-- 7. Certifications -->
+      <div class="card card-pad builder-section-card" data-panel="certs">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div>
+            <h2 style="font-size:1.1rem">Certifications &amp; Achievements</h2>
+            <p class="text-xs text-muted" style="margin:2px 0 0">Optional awards, licenses, courses, or honors.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="add-cert-btn">+ Add Certification</button>
+        </div>
+        <div id="certs-list" style="display:flex;flex-direction:column;gap:12px"></div>
+      </div>
+
+      <!-- 8. Languages & Interests -->
+      <div class="card card-pad builder-section-card" data-panel="extras">
+        <div>
+          <h2 style="font-size:1.1rem">Languages</h2>
+          <p class="text-xs text-muted" style="margin:2px 0 8px">Add languages you speak or write along with proficiency.</p>
+          <div class="tag-input-row" style="flex-wrap:wrap">
+            <input id="lang-name-input" class="input" style="flex:1;min-width:160px" type="text" placeholder="e.g., English, Hindi, Spanish" />
+            <select id="lang-level-select" class="select" style="width:190px"></select>
+            <button type="button" class="btn btn-primary" id="add-lang-btn">Add</button>
+          </div>
+          <div id="languages-list" class="tag-list"></div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:6px 0" />
+
+        <div>
+          <h2 style="font-size:1.1rem">Interests &amp; Hobbies</h2>
+          <p class="text-xs text-muted" style="margin:2px 0 8px">Share personal interests, clubs, or creative pursuits.</p>
+          <div class="tag-input-row">
+            <input id="interest-input" class="input" type="text" placeholder="e.g., Robotics, Photography, Badminton" />
+            <button type="button" class="btn btn-primary" id="add-interest-btn">Add</button>
+          </div>
+          <div id="interests-list" class="tag-list"></div>
+        </div>
+      </div>
+
+      <!-- 9. Template & Style -->
+      <div class="card card-pad builder-section-card" data-panel="design">
+        <div>
+          <h2 style="font-size:1.1rem">Template &amp; Accent Color</h2>
+          <p class="text-xs text-muted" style="margin:2px 0 0">Switch templates anytime — your saved information never resets.</p>
+        </div>
+
+        <div class="field">
+          <label for="design-template-select">Portfolio Template (6 Available)</label>
+          <select id="design-template-select" class="select"></select>
+        </div>
+
+        <div class="field">
+          <label>Accent Color</label>
+          <div class="accent-row" id="design-accent-row"></div>
+        </div>
+
+        <a href="templates.html" class="btn btn-sm btn-secondary" style="align-self:flex-start">Open Full Template Gallery</a>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap">
+        <button type="button" class="btn btn-secondary" id="prev-tab-btn">&larr; Previous</button>
+        <button type="button" class="btn btn-primary" id="next-tab-btn">Next Section &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Right Live Preview Pane -->
+    <aside class="builder-preview-pane" aria-label="Live portfolio preview">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+        <span class="badge badge-primary">Live Preview</span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <select id="live-template-quick" class="select" style="padding:5px 8px;font-size:0.8rem;width:auto" aria-label="Quick switch template"></select>
+          <a href="preview.html" class="btn btn-sm btn-secondary" id="open-full-preview-link">Full Preview</a>
+        </div>
+      </div>
+      <div class="builder-preview-frame" id="builder-live-preview"></div>
+    </aside>
+  </div>
+
+  <script type="module" src="js/pages/builder.js"></script>
+</body>
+</html>

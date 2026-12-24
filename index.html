@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none';" />
+  <title>Welcome — FolioCraft Student Portfolio Generator</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <main class="welcome-screen">
+    <section class="welcome-card" aria-label="Welcome to FolioCraft">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="badge badge-primary">&#10024; Student Portfolio Generator</span>
+          <span class="badge badge-success">&#128274; 100% Local &amp; Private</span>
+        </div>
+
+        <h1 class="welcome-title">
+          Build a standout <span class="welcome-gradient">student portfolio</span> in minutes.
+        </h1>
+
+        <p class="welcome-lead">
+          Enter your education, skills, projects, experience, languages, and interests. Pick from 6 polished templates, choose an avatar or upload your photo, preview live, and print or download as PDF — all saved privately on your own computer.
+        </p>
+
+        <div class="welcome-pills">
+          <span class="badge badge-neutral">6 Pro Templates</span>
+          <span class="badge badge-neutral">IndexedDB Auto-Save</span>
+          <span class="badge badge-neutral">JSON &amp; ZIP Backups</span>
+          <span class="badge badge-neutral">PDF &amp; Print Ready</span>
+          <span class="badge badge-neutral">No Cloud Account</span>
+        </div>
+
+        <div class="welcome-actions">
+          <a href="home.html" class="btn btn-lg btn-primary" id="welcome-start-btn">Get Started &rarr;</a>
+          <a href="dashboard.html" class="btn btn-lg btn-secondary" id="welcome-returning-btn" hidden>Open My Portfolios</a>
+        </div>
+
+        <p class="text-xs text-muted" id="welcome-saved-note" style="margin:14px 0 0" hidden></p>
+      </div>
+
+      <div class="welcome-mockup" aria-hidden="true">
+        <div class="welcome-mockup-bar">
+          <span class="mock-dot" style="background:#f87171"></span>
+          <span class="mock-dot" style="background:#fbbf24"></span>
+          <span class="mock-dot" style="background:#34d399"></span>
+          <span style="margin-left:auto;font-size:11px;color:#64748b;font-weight:600">Preview &middot; A4 Ready</span>
+        </div>
+        <div class="welcome-mockup-body">
+          <div class="mock-side">
+            <img src="assets/avatars/avatar-5.svg" alt="" class="mock-avatar" />
+            <div class="mock-line" style="width:82%;background:#fff"></div>
+            <div class="mock-line" style="width:62%"></div>
+            <div style="width:100%;display:flex;flex-direction:column;gap:6px;margin-top:12px">
+              <div class="mock-line"></div>
+              <div class="mock-line" style="width:76%"></div>
+              <div class="mock-line" style="width:88%"></div>
+              <div class="mock-line" style="width:65%"></div>
+            </div>
+          </div>
+          <div class="mock-main">
+            <div class="mock-dark-line accent"></div>
+            <div class="mock-dark-line" style="width:94%"></div>
+            <div class="mock-dark-line" style="width:84%"></div>
+            <div class="mock-box">
+              <div class="mock-dark-line" style="width:52%;background:#94a3b8"></div>
+              <div class="mock-dark-line" style="width:90%"></div>
+              <div class="mock-dark-line" style="width:72%"></div>
+            </div>
+            <div class="mock-box" style="border-left-color:#0d9488">
+              <div class="mock-dark-line" style="width:48%;background:#94a3b8"></div>
+              <div class="mock-dark-line" style="width:86%"></div>
+              <div class="mock-dark-line" style="width:66%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/pages/welcome.js"></script>
+</body>
+</html>

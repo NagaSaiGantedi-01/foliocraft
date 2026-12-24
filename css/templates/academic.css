@@ -1,0 +1,279 @@
+/* Template 5: Academic Serif — Scholarly education-first CV */
+
+.pf-template-academic {
+  background: #fffefb;
+  color: #1c1917;
+  font-family: Georgia, 'Times New Roman', Cambria, serif;
+  line-height: 1.55;
+  padding: 42px 46px;
+  font-size: 13.2px;
+}
+
+.pf-template-academic .pf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 18px;
+  border-bottom: 3px double var(--pf-accent);
+  margin-bottom: 24px;
+}
+
+.pf-template-academic .pf-header-text {
+  flex: 1;
+}
+
+.pf-template-academic .pf-avatar-wrap {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--pf-accent);
+  padding: 3px;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.pf-template-academic .pf-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.pf-template-academic .pf-name {
+  font-size: 30px;
+  font-weight: 700;
+  color: #1c1917;
+  margin: 0 0 4px;
+  letter-spacing: 0.01em;
+}
+
+.pf-template-academic .pf-headline {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--pf-accent);
+  margin: 0 0 10px;
+}
+
+.pf-template-academic .pf-contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 11.8px;
+  color: #57534e;
+}
+
+.pf-template-academic .pf-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pf-template-academic .pf-contact-item a {
+  color: #44403c;
+  text-decoration: none;
+}
+
+.pf-template-academic .pf-icon {
+  color: var(--pf-accent);
+}
+
+.pf-template-academic .pf-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pf-template-academic .pf-section {
+  break-inside: avoid;
+}
+
+.pf-template-academic .pf-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pf-accent);
+  border-bottom: 1px solid #d6d3d1;
+  padding-bottom: 4px;
+  margin: 0 0 11px;
+}
+
+.pf-template-academic .pf-summary {
+  margin: 0;
+  color: #292524;
+  text-align: justify;
+}
+
+.pf-template-academic .pf-stack,
+.pf-template-academic .pf-projects-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pf-template-academic .pf-item-head,
+.pf-template-academic .pf-cert-item,
+.pf-template-academic .pf-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.pf-template-academic .pf-item-title {
+  font-size: 13.8px;
+  font-weight: 700;
+  color: #1c1917;
+  margin: 0;
+}
+
+.pf-template-academic .pf-item-sub {
+  font-size: 12.6px;
+  font-style: italic;
+  color: #57534e;
+  margin: 1px 0 0;
+}
+
+.pf-template-academic .pf-item-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.pf-template-academic .pf-date {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 11.5px;
+  color: #57534e;
+  white-space: nowrap;
+}
+
+.pf-template-academic .pf-badge-subtle {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 11px;
+  color: var(--pf-accent);
+  font-weight: 700;
+}
+
+.pf-template-academic .pf-item-body {
+  font-size: 12.6px;
+  color: #44403c;
+  margin: 4px 0 0;
+}
+
+.pf-template-academic .pf-card {
+  padding-bottom: 10px;
+  border-bottom: 1px dotted #d6d3d1;
+  break-inside: avoid;
+}
+
+.pf-template-academic .pf-card:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pf-template-academic .pf-tech {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 11.5px;
+  color: var(--pf-accent);
+  margin: 2px 0 0;
+}
+
+.pf-template-academic .pf-link-chip {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 11px;
+  color: var(--pf-accent);
+  text-decoration: underline;
+}
+
+.pf-template-academic .pf-two-col {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+}
+
+.pf-template-academic .pf-skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pf-template-academic .pf-skill-cat {
+  display: block;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #44403c;
+  margin-bottom: 4px;
+}
+
+.pf-template-academic .pf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.pf-template-academic .pf-chip {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 11.2px;
+  padding: 2px 8px;
+  border: 1px solid #d6d3d1;
+  border-radius: 3px;
+  color: #292524;
+  background: #fafaf9;
+}
+
+.pf-template-academic .pf-chip-soft {
+  background: var(--pf-accent-soft);
+  border-color: transparent;
+  color: var(--pf-accent-dark);
+}
+
+.pf-template-academic .pf-lang-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.pf-template-academic .pf-lang-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  border-bottom: 1px solid #e7e5e4;
+  padding-bottom: 3px;
+}
+
+.pf-template-academic .pf-lang-level {
+  font-style: italic;
+  color: #57534e;
+  font-size: 11.8px;
+}
+
+@media (max-width: 680px) {
+  .pf-template-academic {
+    padding: 24px 20px;
+  }
+  .pf-template-academic .pf-header {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .pf-template-academic .pf-two-col {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .pf-template-academic .pf-item-head,
+  .pf-template-academic .pf-cert-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pf-template-academic .pf-item-meta {
+    align-items: flex-start;
+  }
+}

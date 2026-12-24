@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self';" />
+  <title>Preview &amp; Export — FolioCraft Student Portfolio Generator</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+  <link id="pf-template-stylesheet" rel="stylesheet" href="css/templates/modern.css" />
+  <link rel="stylesheet" href="css/print.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <div class="preview-toolbar no-print">
+    <div class="preview-toolbar-group">
+      <a href="dashboard.html" class="btn btn-sm btn-ghost">&larr; Dashboard</a>
+      <select id="pv-portfolio-select" class="select" style="width:auto;max-width:210px;padding:6px 10px;font-size:0.84rem" aria-label="Select portfolio"></select>
+      <select id="pv-template-select" class="select" style="width:auto;padding:6px 10px;font-size:0.84rem" aria-label="Switch template"></select>
+      <span id="pv-save-pill" class="save-pill"><span class="save-dot"></span><span>Ready</span></span>
+    </div>
+
+    <div class="preview-toolbar-group">
+      <button type="button" class="btn btn-sm btn-secondary" id="pv-quick-edit-btn">Quick Edit</button>
+      <a href="builder.html" class="btn btn-sm btn-secondary" id="pv-full-edit-link">Full Editor</a>
+      <button type="button" class="btn btn-sm btn-ghost" id="pv-json-btn">Export JSON</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="pv-zip-btn">Backup ZIP</button>
+    </div>
+  </div>
+
+  <!-- Final Portfolio Export Options Bar (separate from editing & backup tools) -->
+  <section class="export-actions-bar no-print" aria-label="Final portfolio export options">
+    <div class="export-actions-inner">
+      <span class="export-actions-label">Export Portfolio:</span>
+      <div class="export-actions-group">
+        <button type="button" class="btn btn-sm btn-secondary" id="pv-print-btn">&#128424; Print Portfolio</button>
+        <button type="button" class="btn btn-sm btn-secondary" id="pv-pdf-btn">&#11015; Download PDF</button>
+        <button type="button" class="btn btn-sm btn-primary" id="pv-static-btn">&#127760; Download as Static Website (HTML)</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="pv-publish-btn">&#128640; Publish &amp; Share</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="preview-page-wrap" id="pv-wrap">
+    <!-- Live Quick-Edit Drawer -->
+    <aside class="quick-edit-drawer no-print" id="pv-drawer" aria-label="Quick edit controls">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2 style="font-size:1.05rem">Live Quick Edit</h2>
+        <button type="button" class="toast-close" id="pv-drawer-close" aria-label="Close drawer">&times;</button>
+      </div>
+
+      <div class="field">
+        <label for="qe-fullName">Full Name</label>
+        <input id="qe-fullName" class="input" type="text" />
+      </div>
+      <div class="field">
+        <label for="qe-headline">Headline</label>
+        <input id="qe-headline" class="input" type="text" />
+      </div>
+      <div class="field">
+        <label for="qe-email">Email</label>
+        <input id="qe-email" class="input" type="email" />
+      </div>
+      <div class="field">
+        <label for="qe-summary">About / Summary</label>
+        <textarea id="qe-summary" class="textarea" style="min-height:80px"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Image Mode</label>
+        <div class="segmented" id="qe-image-mode">
+          <button type="button" data-mode="avatar">Avatar</button>
+          <button type="button" data-mode="photo">Photo</button>
+          <button type="button" data-mode="none">None</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Accent Color</label>
+        <div class="accent-row" id="qe-accent-row"></div>
+      </div>
+
+      <p class="text-xs text-muted" style="margin:0">
+        Changes preview immediately and auto-save to IndexedDB. Use <strong>Full Editor</strong> for Education, Projects, Languages, and Interests.
+      </p>
+    </aside>
+
+    <!-- Full A4 Portfolio Sheet -->
+    <main class="preview-canvas-area">
+      <div class="preview-sheet-frame" id="pv-sheet"></div>
+    </main>
+  </div>
+
+  <!-- Local offline vendor libraries (zero CDN / zero external network calls) -->
+  <script src="js/vendor/jszip.min.js"></script>
+  <script src="js/vendor/html2pdf.bundle.min.js"></script>
+  <script type="module" src="js/pages/preview.js"></script>
+</body>
+</html>

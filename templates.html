@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none';" />
+  <title>Templates — FolioCraft Student Portfolio Generator</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+
+  <main class="container page-section">
+    <div class="page-header-row">
+      <div>
+        <h1 style="font-size:1.75rem">Portfolio Templates</h1>
+        <p class="text-sm text-muted" style="margin:4px 0 0">Choose from 6 professionally crafted, print-optimized templates. Switch anytime without losing your data.</p>
+      </div>
+      <a href="builder.html" class="btn btn-secondary">Back to Builder</a>
+    </div>
+
+    <div id="templates-grid-root" class="templates-grid"></div>
+  </main>
+
+  <div id="footer-root"></div>
+  <script type="module" src="js/pages/templates.js"></script>
+</body>
+</html>

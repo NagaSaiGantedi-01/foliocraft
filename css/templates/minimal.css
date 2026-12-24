@@ -1,0 +1,287 @@
+/* Template 1: Minimal Classic — Clean ATS-friendly single-column layout */
+
+.pf-template-minimal {
+  background: #ffffff;
+  color: #18181b;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  padding: 40px 44px;
+  font-size: 13.5px;
+}
+
+.pf-template-minimal .pf-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--pf-accent);
+  margin-bottom: 22px;
+}
+
+.pf-template-minimal.pf-no-image .pf-header {
+  display: block;
+}
+
+.pf-template-minimal .pf-avatar-wrap {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--pf-accent);
+  flex-shrink: 0;
+}
+
+.pf-template-minimal .pf-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pf-template-minimal .pf-name {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #09090b;
+  margin: 0 0 4px;
+}
+
+.pf-template-minimal .pf-headline {
+  font-size: 14px;
+  color: var(--pf-accent);
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+
+.pf-template-minimal .pf-contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+  color: #52525b;
+}
+
+.pf-template-minimal .pf-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pf-template-minimal .pf-contact-item a {
+  color: #3f3f46;
+  text-decoration: none;
+}
+
+.pf-template-minimal .pf-icon {
+  color: var(--pf-accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pf-template-minimal .pf-section {
+  margin-bottom: 20px;
+  break-inside: avoid;
+}
+
+.pf-template-minimal .pf-section-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--pf-accent);
+  border-bottom: 1px solid #e4e4e7;
+  padding-bottom: 5px;
+  margin: 0 0 12px;
+}
+
+.pf-template-minimal .pf-summary {
+  margin: 0;
+  color: #3f3f46;
+}
+
+.pf-template-minimal .pf-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pf-template-minimal .pf-item,
+.pf-template-minimal .pf-cert-item {
+  break-inside: avoid;
+}
+
+.pf-template-minimal .pf-item-head,
+.pf-template-minimal .pf-cert-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pf-template-minimal .pf-item-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  color: #09090b;
+}
+
+.pf-template-minimal .pf-item-sub {
+  font-size: 12.5px;
+  color: #52525b;
+  margin: 2px 0 0;
+}
+
+.pf-template-minimal .pf-item-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.pf-template-minimal .pf-date {
+  font-size: 12px;
+  color: #52525b;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pf-template-minimal .pf-badge-subtle {
+  font-size: 11px;
+  color: var(--pf-accent);
+  background: var(--pf-accent-soft);
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.pf-template-minimal .pf-item-body {
+  font-size: 13px;
+  color: #3f3f46;
+  margin: 5px 0 0;
+}
+
+.pf-template-minimal .pf-projects-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.pf-template-minimal .pf-card {
+  padding-left: 12px;
+  border-left: 2px solid #e4e4e7;
+  break-inside: avoid;
+}
+
+.pf-template-minimal .pf-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.pf-template-minimal .pf-link-chip {
+  font-size: 11.5px;
+  color: var(--pf-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pf-template-minimal .pf-tech {
+  font-size: 12px;
+  color: var(--pf-accent);
+  font-weight: 500;
+  margin: 2px 0 0;
+}
+
+.pf-template-minimal .pf-skill-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pf-template-minimal .pf-skill-group {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pf-template-minimal .pf-skill-cat {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #27272a;
+  min-width: 82px;
+}
+
+.pf-template-minimal .pf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pf-template-minimal .pf-chip {
+  font-size: 11.5px;
+  padding: 2px 9px;
+  background: var(--pf-accent-soft);
+  color: var(--pf-accent-dark);
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.pf-template-minimal .pf-chip-soft {
+  background: #f4f4f5;
+  color: #3f3f46;
+}
+
+.pf-template-minimal .pf-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.pf-template-minimal .pf-lang-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pf-template-minimal .pf-lang-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  border-bottom: 1px dashed #e4e4e7;
+  padding-bottom: 4px;
+}
+
+.pf-template-minimal .pf-lang-name {
+  font-weight: 600;
+}
+
+.pf-template-minimal .pf-lang-level {
+  color: #52525b;
+  font-size: 11.5px;
+}
+
+@media (max-width: 680px) {
+  .pf-template-minimal {
+    padding: 24px 20px;
+  }
+  .pf-template-minimal .pf-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .pf-template-minimal .pf-two-col {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .pf-template-minimal .pf-item-head,
+  .pf-template-minimal .pf-cert-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pf-template-minimal .pf-item-meta {
+    align-items: flex-start;
+  }
+}
