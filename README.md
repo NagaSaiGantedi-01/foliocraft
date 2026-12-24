@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FolioCraft — Privacy-First Student Portfolio Generator
 
 A client-side, privacy-first **Student Portfolio Generator** built with pure **HTML, CSS, and vanilla JavaScript**. All student data and photographs remain 100% on the student's computer—no backend, no cloud database, and no external API calls.
@@ -60,3 +61,7 @@ node tests/templates-check.mjs
 | :--- | :--- | :--- | :--- |
 | Chrome / Edge / Opera (Desktop) | Full | Full | Direct **File System Access API** |
 | Firefox / Safari / Mobile | Full | Full | Automatic **Download & File-Picker Fallback** |
+=======
+# Foliocraft
+FolioCraft is a student portfolio generator that helps students create professional portfolios using customizable templates, avatars, and profile photos. Add skills, projects, education, and achievements, then preview, edit, print, download as PDF, or export as an offline website.
+>>>>>>> b4762ee709c76b088c4e7cd5cbacf5ddf6dfd29e
